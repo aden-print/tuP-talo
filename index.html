@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Tu Pétalo</title>
+    <link rel="icon" type="image/png" href="assets/img/tupetalo.jpg">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Hero Styles (Mantenemos los que ya tenías) */
+        .hero { position: relative; padding: 100px 20px 60px; background: linear-gradient(135deg, #fff0f5 0%, #ffffff 100%); overflow: hidden; }
+        .hero-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 50px; }
+        .hero-text h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+        .hero-image img { width: 100%; max-width: 500px; border-radius: 30px; box-shadow: 20px 20px 60px rgba(214, 0, 190, 0.15); animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+        .benefits { padding: 80px 20px; background: white; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .benefit-card { text-align: center; padding: 30px; border-radius: 20px; background: var(--bg-light); transition: 0.3s; }
+        .benefit-card:hover { transform: translateY(-10px); background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .benefit-icon { font-size: 3rem; color: var(--primary); margin-bottom: 15px; }
+        .float-wa { position: fixed; bottom: 30px; right: 30px; background-color: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 14px rgba(0,0,0,0.2); z-index: 900; transition: transform 0.3s; }
+        .float-wa:hover { transform: scale(1.1); }
+        @media (max-width: 768px) { .hero-container { grid-template-columns: 1fr; text-align: center; } .hero-image { order: -1; margin-bottom: 30px; } .hero-text h1 { font-size: 2.5rem; } }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div style="position: absolute; top: -10%; right: -10%; width: 500px; height: 500px; background: var(--primary-light); border-radius: 50%; opacity: 0.5; filter: blur(80px); z-index: 0;"></div>
+
+        <div class="container hero-container" style="position: relative; z-index: 1;">
+            <div class="hero-text" data-aos="fade-right" data-aos-duration="1000">
+                <span class="text-primary" style="font-weight: bold; letter-spacing: 2px; font-size: 0.9rem;"> <i class="ph ph-map-pin"></i> LA ARENA, PIURA</span>
+                <h1>Detalles que <br><span class="font-script text-primary" style="font-size: 1.4em;">duran para siempre</span></h1>
+                <p style="font-size: 1.1rem; color: #666; margin-bottom: 30px; line-height: 1.6;">
+                    Arreglos florales eternos y personalizados. El regalo perfecto que nunca se marchita.
+                </p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+                    <a href="catalogo.html" class="btn btn-primary">Ver Catálogo</a>
+                    <a href="contacto.html" class="btn" style="background: white; border: 2px solid var(--primary); color: var(--primary);">Personalizar</a>
+                </div>
+            </div>
+            <div class="hero-image" data-aos="fade-left" data-aos-duration="1000">
+                <img src="/assets/img/ramo.jpg" alt="Ramo Tu Pétalo">
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="benefits-grid">
+            <div class="benefit-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="benefit-icon"><i class="ph ph-hourglass-high"></i></div>
+                <h3>Eternas</h3><p>Mantienen su belleza por años sin agua.</p>
+            </div>
+            <div class="benefit-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="benefit-icon"><i class="ph ph-heart"></i></div>
+                <h3>Hecho a Mano</h3><p>Cada detalle elaborado con amor.</p>
+            </div>
+            <div class="benefit-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="benefit-icon"><i class="ph ph-truck"></i></div>
+                <h3>Delivery</h3><p>Envíos seguros a todo Piura.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-img" data-aos="zoom-in">
+                <img src="/assets/img/helen.jpeg" alt="Helen Dueña de Tu Pétalo">
+            </div>
+            <div class="about-text" data-aos="fade-left">
+                <span class="text-primary" style="font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">Nuestra Historia</span>
+                <h2 class="font-script">Hola, soy Helen</h2>
+                <p>
+                    Bienvenidos a <strong>Tu Pétalo</strong>. Todo comenzó con la idea de regalar algo que no solo fuera hermoso, sino que durara tanto como el cariño de quien lo regala.
+                </p>
+                <p>
+                    Desde mi pequeño taller en La Arena, creo cada arreglo a mano, cuidando cada pliegue y cada detalle. No solo vendo flores, entrego emociones que perduran en el tiempo.
+                </p>
+                <div style="margin-top: 30px;">
+                    <div style="display: flex; gap: 20px; align-items: center;">
+                        <div>
+                            <strong style="font-size: 1.5rem; color: var(--primary);">+200</strong>
+                            <p style="font-size: 0.9rem;">Pedidos Entregados</p>
+                        </div>
+                        <div style="width: 1px; height: 40px; background: #ddd;"></div>
+                        <div>
+                            <strong style="font-size: 1.5rem; color: var(--primary);">100%</strong>
+                            <p style="font-size: 0.9rem;">Hecho a Mano</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" style="padding: 80px 20px;">
+        <div style="text-align: center; margin-bottom: 50px;" data-aos="fade-up">
+            <h2 style="font-size: 2.5rem;">Los Favoritos 💐</h2>
+        </div>
+        <div id="featured-grid" class="grid-products"></div> <div style="text-align: center; margin-top: 50px;">
+            <a href="catalogo.html" class="btn" style="color: var(--primary); background: transparent; border-bottom: 1px solid var(--primary); border-radius: 0;">Ver todo el catálogo &rarr;</a>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="font-script" style="font-size: 3rem; color: var(--text-dark);" data-aos="fade-up">Nuestras Entregas</h2>
+            <p style="color: #666;" data-aos="fade-up">Así de lindos quedan nuestros pedidos listos para entregar ✨</p>
+            
+            <div class="gallery-grid">
+    
+    <a href="https://www.instagram.com/p/DTBgLKeEqsb/" target="_blank" class="gallery-item" data-aos="zoom-in" data-aos-delay="0">
+        <img src="assets/img/post1.jpg" alt="Pedido Entregado">
+        
+        <div class="gallery-overlay">
+            <i class="ph ph-instagram-logo" style="color: white; font-size: 2rem;"></i>
+        </div>
+    </a>
+
+    <a href="https://www.instagram.com/p/DRxZrs_EbVH/?img_index=1" target="_blank" class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+        <img src="/assets/img/post2.jpg" alt="Pedido Entregado">
+        <div class="gallery-overlay">
+            <i class="ph ph-instagram-logo" style="color: white; font-size: 2rem;"></i>
+        </div>
+    </a>
+
+   <a href="https://www.instagram.com/p/DHHwA_7sfth/?img_index=1" target="_blank" class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+        <img src="/assets/img/post3.jpg" alt="Pedido Entregado">
+        <div class="gallery-overlay">
+            <i class="ph ph-instagram-logo" style="color: white; font-size: 2rem;"></i>
+        </div>
+    </a>
+    <a href="https://www.instagram.com/p/DPPxdxnjC5B/?img_index=1" target="_blank" class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+        <img src="/assets/img/post4.jpg" alt="Pedido Entregado">
+        <div class="gallery-overlay">
+            <i class="ph ph-instagram-logo" style="color: white; font-size: 2rem;"></i>
+        </div>
+    </a>
+
+</div>
+            <a href="https://www.instagram.com/tu___petalo?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn btn-primary" style="margin-top: 30px;">Ver más en Instagram</a>
+        </div>
+    </section>
+
+    <section class="reviews-section">
+        <div class="container">
+            <div style="text-align: center;" data-aos="fade-up">
+                <span class="text-primary" style="font-weight: bold; letter-spacing: 1px;">TESTIMONIOS</span>
+                <h2 style="font-size: 2.5rem; margin-top: 10px;">Clientes Felices</h2>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="review-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                    <p class="review-text">"Me encantó el detalle, mi novia quedó fascinada. La atención de Helen fue A1 y llegó súper puntual. ¡Recomendadísimo!"</p>
+                    <div class="review-author">
+                        <div class="avatar-circle">J</div>
+                        <span>Juan Carlos</span>
+                    </div>
+                </div>
+                <div class="review-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="review-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                    <p class="review-text">"Los tulipanes se ven muy reales y el empaque es precioso. Gracias por ayudarme a sorprender a mi mamá."</p>
+                    <div class="review-author">
+                        <div class="avatar-circle">A</div>
+                        <span>Andrea M.</span>
+                    </div>
+                </div>
+                <div class="review-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="review-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                    <p class="review-text">"Excelente calidad y trabajo hecho a mano. Se nota el amor en cada flor. Definitivamente volveré a pedir."</p>
+                    <div class="review-author">
+                        <div class="avatar-circle">L</div>
+                        <span>Luis P.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section style="background: var(--primary); padding: 60px 20px; text-align: center; color: white;">
+    <div class="container" data-aos="zoom-in">
+        <h2 class="font-script" style="font-size: 3rem;">Regala Sonrisas</h2>
+        <p style="margin-bottom: 20px; font-size: 1.2rem;">¿Listo para sorprender a esa persona especial?</p>
+        
+        <a href="https://wa.me/51954046209?text=Hola%20Tu%20Pétalo%20🌷%2C%20vi%20la%20página%20y%20me%20gustaría%20solicitar%20un%20arreglo%20personalizado%20para%20un%20momento%20especial. %20✨" 
+           class="btn" 
+           target="_blank"
+           style="background: white; color: var(--primary); font-weight: 600; padding: 12px 30px; border-radius: 50px;">
+           Pedir por WhatsApp
+        </a>
+    </div>
+</section>
+
+    <a href="https://wa.me/51954046209?text=Hola%20Tu%20Pétalo%20🌷%2C%20tengo%20una%20consulta%20sobre%20sus%20arreglos%20y%20me%20gustaría%20que%20me%20asesoren. %20✨" 
+   target="_blank" 
+   class="float-wa">
+   <i class="ph ph-whatsapp-logo"></i>
+</a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script> AOS.init({ once: true, offset: 100, duration: 800 }); </script>
+
+    <script type="module">
+        import './js/app.js';
+        import { productos } from './js/database.js';
+        const grid = document.getElementById('featured-grid');
+        const destacados = productos.filter(p => p.destacado).slice(0, 4);
+        if(grid) {
+            grid.innerHTML = destacados.map((prod, index) => `
+                <div class="card" data-aos="fade-up" data-aos-delay="${index * 100}">
+                    <div class="card-img">
+                        <img src="${prod.imagen}" alt="${prod.nombre}">
+                        <span class="card-tag">${prod.categoria}</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>${prod.nombre}</h3>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                            <span class="card-price">S/ ${prod.precio.toFixed(2)}</span>
+                            <a href="producto.html?slug=${prod.slug}" class="btn btn-primary" style="padding: 8px 15px; font-size: 0.9rem;">Ver <i class="ph ph-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

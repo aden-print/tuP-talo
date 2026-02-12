@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo | Tu Pétalo</title>
+    <link rel="icon" type="image/png" href="assets/img/tupetalo.jpg">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        .catalog-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(to bottom, #fff0f5, #fff);
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 40px;
+        }
+        .search-container { position: relative; max-width: 500px; margin: 20px auto 0; }
+        .search-input {
+            width: 100%; padding: 15px 50px 15px 20px;
+            border-radius: 30px; border: 2px solid #eee; font-size: 1rem; outline: none; transition: 0.3s;
+        }
+        .search-input:focus { border-color: var(--primary); }
+        .search-icon { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 1.2rem; }
+        
+        .filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+        .filter-btn {
+            background: white; border: 1px solid #eee; padding: 10px 20px; border-radius: 30px;
+            cursor: pointer; transition: 0.3s; font-weight: 600; color: #666; display: flex; align-items: center; gap: 8px;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary); color: white; border-color: var(--primary);
+        }
+        .empty-state { text-align: center; padding: 50px 20px; display: none; }
+        .float-wa {
+            position: fixed; bottom: 30px; right: 30px; background-color: #25d366; color: white;
+            width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 30px; box-shadow: 0 4px 14px rgba(0,0,0,0.2); z-index: 900; transition: transform 0.3s;
+        }
+        .float-wa:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <div class="catalog-header">
+        <h1 class="font-script text-primary" style="font-size: 3.5rem; margin-bottom: 10px;" data-aos="zoom-in">Nuestro Catálogo</h1>
+        <p style="color: #666;" data-aos="fade-up">Encuentra el detalle perfecto</p>
+        <div class="search-container" data-aos="fade-up" data-aos-delay="100">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar arreglo...">
+            <i class="ph ph-magnifying-glass search-icon"></i>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="filters" id="filters-container" data-aos="fade-up">
+            <button class="filter-btn active" data-cat="todos">Todos</button>
+            <button class="filter-btn" data-cat="ramos"><i class="ph ph-flower"></i> Ramos</button>
+            <button class="filter-btn" data-cat="cajas"><i class="ph ph-gift"></i> Cajas</button>
+            <button class="filter-btn" data-cat="tulipanes"><i class="ph ph-plant"></i> Tulipanes</button>
+        </div>
+
+        <div id="catalog-grid" class="grid-products"></div>
+
+        <div id="empty-state" class="empty-state">
+            <i class="ph ph-smiley-sad" style="font-size: 4rem; color: #ddd;"></i>
+            <h3>No encontramos resultados</h3>
+            <button onclick="resetFilters()" class="btn btn-primary" style="margin-top: 20px;">Ver todo</button>
+        </div>
+    </div>
+
+    <a href="https://wa.me/51954046209" target="_blank" class="float-wa"><i class="ph ph-whatsapp-logo"></i></a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script> AOS.init({ once: true, offset: 50 }); </script>
+
+    <script type="module">
+        import './js/app.js';
+        import { productos } from './js/database.js';
+
+        const grid = document.getElementById('catalog-grid');
+        const emptyState = document.getElementById('empty-state');
+        const btns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        let currentCategory = 'todos';
+        let currentSearch = '';
+
+        function render() {
+            const filtrados = productos.filter(prod => {
+                const matchCat = currentCategory === 'todos' || prod.categoria === currentCategory;
+                const matchSearch = prod.nombre.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (filtrados.length === 0) {
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+            } else {
+                grid.style.display = 'grid';
+                emptyState.style.display = 'none';
+                
+                grid.innerHTML = filtrados.map((prod, index) => `
+                    <div class="card" data-aos="fade-up" data-aos-delay="${index * 50}">
+                        <div class="card-img">
+                            <img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy" onerror="this.src='https://placehold.co/400?text=Foto'">
+                            <span class="card-tag">${prod.categoria}</span>
+                        </div>
+                        <div class="card-info">
+                            <h3 style="font-size: 1.1rem; margin-bottom: 5px;">${prod.nombre}</h3>
+                            <p class="card-price" style="font-size: 1.3rem; margin-bottom: 15px;">S/ ${prod.precio.toFixed(2)}</p>
+                            
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <a href="producto.html?slug=${prod.slug}" class="btn" style="flex: 1; border: 1px solid var(--primary); color: var(--primary); justify-content: center; font-size: 0.9rem; padding: 8px 12px; border-radius: 50px; background: transparent;">
+                                    Ver Detalle
+                                </a>
+                                <button onclick="addToCart(${prod.id})" class="btn btn-primary" style="width: 45px; height: 45px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: none; flex-shrink: 0; cursor: pointer;">
+                                    <i class="ph ph-shopping-cart-simple" style="font-size: 1.5rem; color: white !important;"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.cat;
+                render();
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value.trim();
+            render();
+        });
+
+        window.resetFilters = () => {
+            currentCategory = 'todos'; currentSearch = ''; searchInput.value = '';
+            btns.forEach(b => b.classList.remove('active'));
+            document.querySelector('[data-cat="todos"]').classList.add('active');
+            render();
+        };
+
+        render();
+    </script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Tu Pétalo</title>
+    <link rel="icon" type="image/png" href="assets/img/tupetalo.jpg">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- ESTILOS EXCLUSIVOS DE CONTACTO --- */
+        
+        /* Cabecera */
+        .contact-header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(to bottom, #fff0f5, #fff);
+            border-radius: 0 0 50px 50px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr; /* Columna derecha un poco más ancha */
+            gap: 60px;
+            margin-top: 50px;
+            align-items: start;
+        }
+
+        /* Tarjeta Formulario */
+        .contact-card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            border: 1px solid #f9f9f9;
+        }
+
+        .form-group { margin-bottom: 25px; }
+        .form-group label { 
+            display: block; 
+            margin-bottom: 10px; 
+            font-weight: 700; 
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.3s;
+            outline: none;
+            background: #fafafa;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 5px 20px rgba(214, 0, 190, 0.1);
+        }
+
+        /* Items de Información */
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            transition: 0.3s;
+        }
+        .info-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .icon-circle {
+            width: 60px; height: 60px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        .info-text h4 { margin-bottom: 5px; font-size: 1.1rem; }
+        .info-text p { color: #666; margin: 0; font-size: 0.95rem; }
+
+        /* Mapa */
+        .map-container {
+            height: 300px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Botón Flotante WA */
+        .float-wa {
+            position: fixed; bottom: 30px; right: 30px;
+            background-color: #25d366; color: white;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+            z-index: 900; transition: transform 0.3s;
+        }
+        .float-wa:hover { transform: scale(1.1); }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .contact-grid > div:first-child { order: 2; } /* Formulario abajo en móvil */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contact-header">
+        <h1 class="font-script text-primary" style="font-size: 3.5rem; margin-bottom: 10px;" data-aos="zoom-in">Hablemos</h1>
+        <p style="color: #666; font-size: 1.1rem;" data-aos="fade-up">¿Tienes una idea especial? Personalizamos tu arreglo ideal.</p>
+    </div>
+
+    <div class="container contact-grid">
+        
+        <div class="contact-card" data-aos="fade-right">
+            <h3 style="margin-bottom: 30px; font-size: 1.5rem;">Envíame un mensaje</h3>
+            <form id="whatsappForm">
+                <div class="form-group">
+                    <label>Tu Nombre</label>
+                    <input type="text" id="nombre" placeholder="Ej. Tilin" required>
+                </div>
+                <div class="form-group">
+                    <label>Mensaje o Pedido</label>
+                    <textarea id="mensaje" rows="5" placeholder="Hola, quisiera cotizar un arreglo de rosas..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 15px; font-size: 1.1rem;">
+                    <i class="ph-fill ph-whatsapp-logo" style="font-size: 1.3rem;"></i> Enviar a WhatsApp
+                </button>
+            </form>
+        </div>
+
+        <div data-aos="fade-left">
+            
+            <div class="info-list">
+                <div class="info-item">
+                    <div class="icon-circle"><i class="ph-fill ph-map-pin"></i></div>
+                    <div class="info-text">
+                        <h4>Ubicación</h4>
+                        <p>La Arena, Piura, Perú</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon-circle"><i class="ph-fill ph-phone"></i></div>
+                    <div class="info-text">
+                        <h4>Pedidos / Yape</h4>
+                        <p>+51 954 046 209</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon-circle"><i class="ph-fill ph-truck"></i></div>
+                    <div class="info-text">
+                        <h4>Delivery</h4>
+                        <p>Disponible en Piura y alrededores</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15893.974958934336!2d-80.5794444!3d-5.2280556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x904a053278297b47%3A0x6c6c6c6c6c6c6c6c!2sLa%20Arena%2C%20Piura!5e0!3m2!1ses!2spe!4v1700000000000!5m2!1ses!2spe" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+        </div>
+
+    </div>
+
+    <a href="https://wa.me/51954046209" target="_blank" class="float-wa">
+        <i class="ph ph-whatsapp-logo"></i>
+    </a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 50 });
+    </script>
+
+    <script type="module">
+        import './js/app.js'; // Carga Navbar y Footer
+
+        // Lógica para enviar el formulario a WhatsApp
+        document.getElementById('whatsappForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            const textoFinal = `Hola Helen 🌷, soy ${nombre}. ${mensaje}`;
+            const url = `https://wa.me/51954046209?text=${encodeURIComponent(textoFinal)}`;
+            
+            window.open(url, '_blank');
+        });
+    </script>
+</body>
+</html>

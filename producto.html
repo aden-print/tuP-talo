@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Producto | Tu Pétalo</title>
+    <link rel="icon" type="image/png" href="assets/img/tupetalo.jpg">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        .breadcrumb { padding: 20px 0; color: #888; font-size: 0.9rem; }
+        .breadcrumb a:hover { color: var(--primary); text-decoration: underline; }
+        .product-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 20px; align-items: start; }
+        .product-image-wrapper { position: sticky; top: 100px; border-radius: 30px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.05); background: white; padding: 20px; }
+        .product-image-wrapper img { width: 100%; border-radius: 20px; object-fit: cover; }
+        .product-details h1 { font-size: 3rem; line-height: 1.1; margin: 10px 0 20px; color: var(--text-dark); }
+        .price-tag { font-size: 2.5rem; color: var(--primary); font-weight: 800; margin-bottom: 25px; display: inline-block; }
+        .category-badge { background: var(--primary-light); color: var(--primary); padding: 8px 15px; border-radius: 20px; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        .description { font-size: 1.1rem; line-height: 1.8; color: #555; margin-bottom: 30px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 20px 0; }
+        .features-list { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+        .feature-item { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: #666; }
+        .feature-item i { color: var(--secondary); font-size: 1.2rem; }
+        
+        .btn-add-cart-lg {
+            width: 100%; background: var(--primary); color: white; padding: 18px;
+            border-radius: 15px; font-size: 1.2rem; font-weight: 700;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: 0.3s; box-shadow: 0 10px 20px rgba(214, 0, 190, 0.2);
+            border: none; cursor: pointer;
+        }
+        .btn-add-cart-lg:hover { background: var(--primary-hover); transform: translateY(-3px); }
+
+        .float-wa { position: fixed; bottom: 30px; right: 30px; background-color: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 14px rgba(0,0,0,0.2); z-index: 900; transition: transform 0.3s; }
+        .float-wa:hover { transform: scale(1.1); }
+        .related-section { margin-top: 100px; padding-top: 50px; border-top: 1px solid #eee; }
+
+        @media (max-width: 768px) { .product-container { grid-template-columns: 1fr; gap: 30px; } .product-image-wrapper { position: static; } .product-details h1 { font-size: 2.2rem; } }
+    </style>
+</head>
+<body>
+
+    <div class="container breadcrumb">
+        <a href="index.html">Inicio</a> / <a href="catalogo.html">Catálogo</a> / <span id="crumb-name">Producto</span>
+    </div>
+
+    <div class="container" id="main-content">
+        </div>
+
+    <div class="container related-section" id="related-container" style="display: none;">
+        <h3 class="font-script" style="font-size: 2.5rem; text-align: center; margin-bottom: 30px;">También te podría gustar</h3>
+        <div class="grid-products" id="related-grid"></div>
+    </div>
+
+    <a href="https://wa.me/51954046209" target="_blank" class="float-wa"><i class="ph ph-whatsapp-logo"></i></a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script type="module">
+        import './js/app.js';
+        import { productos } from './js/database.js';
+
+        const container = document.getElementById('main-content');
+        const crumbName = document.getElementById('crumb-name');
+        const relatedContainer = document.getElementById('related-container');
+        const relatedGrid = document.getElementById('related-grid');
+        
+        // 1. Obtener producto de la URL
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get('slug');
+        const prod = productos.find(p => p.slug === slug);
+
+        if(prod) {
+            document.title = `${prod.nombre} | Tu Pétalo`;
+            crumbName.textContent = prod.nombre;
+
+            // Renderizar Producto
+            container.innerHTML = `
+                <div class="product-container">
+                    <div class="product-image-wrapper" data-aos="fade-right">
+                        <img src="${prod.imagen}" alt="${prod.nombre}" onerror="this.src='https://placehold.co/600?text=Foto'">
+                    </div>
+
+                    <div class="product-details" data-aos="fade-left">
+                        <span class="category-badge">${prod.categoria}</span>
+                        <h1 class="font-script">${prod.nombre}</h1>
+                        <div class="price-tag">S/ ${prod.precio.toFixed(2)}</div>
+                        <div class="description"><p>${prod.descripcion}</p></div>
+
+                        <div class="features-list">
+                            <div class="feature-item"><i class="ph-fill ph-check-circle"></i> Flores Eternas</div>
+                            <div class="feature-item"><i class="ph-fill ph-cardholder"></i> Tarjeta de Regalo</div>
+                            <div class="feature-item"><i class="ph-fill ph-palette"></i> Colores a elección</div>
+                            <div class="feature-item"><i class="ph-fill ph-truck"></i> Delivery Seguro</div>
+                        </div>
+
+                        <button onclick="addToCart(${prod.id})" class="btn-add-cart-lg">
+                            <i class="ph-fill ph-shopping-cart-plus"></i> Añadir al Carrito
+                        </button>
+                        
+                        <p style="text-align: center; margin-top: 15px; font-size: 0.8rem; color: #999;">
+                            <i class="ph ph-shield-check"></i> Compra segura y trato directo
+                        </p>
+                    </div>
+                </div>
+            `;
+
+            // Renderizar Relacionados
+            const relacionados = productos.filter(p => p.categoria === prod.categoria && p.id !== prod.id).slice(0, 3);
+            if (relacionados.length > 0) {
+                relatedContainer.style.display = 'block';
+                relatedGrid.innerHTML = relacionados.map((p, index) => `
+                    <div class="card" data-aos="fade-up" data-aos-delay="${index * 100}">
+                        <div class="card-img">
+                            <img src="${p.imagen}" alt="${p.nombre}" onerror="this.src='https://placehold.co/400?text=Foto'">
+                            <span class="card-tag">${p.categoria}</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>${p.nombre}</h3>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                                <span class="card-price">S/ ${p.precio.toFixed(2)}</span>
+                                <a href="producto.html?slug=${p.slug}" class="btn" style="border: 1px solid var(--primary); color: var(--primary); padding: 5px 15px; border-radius: 50px;">Ver</a>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // IMPORTANTE: Iniciamos las animaciones DESPUÉS de pintar el HTML
+            setTimeout(() => {
+                AOS.init({ once: true, offset: 50 });
+            }, 100);
+
+        } else {
+            container.innerHTML = `<h1 style="text-align:center; margin-top:50px;">Producto no encontrado 😢</h1><div style="text-align:center;"><a href="catalogo.html" class="btn btn-primary">Volver al catálogo</a></div>`;
+        }
+    </script>
+</body>
+</html>

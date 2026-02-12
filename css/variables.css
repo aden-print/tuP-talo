@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600;700&display=swap');
+
+:root {
+    /* Paleta de Colores */
+    --primary: #D600BE;
+    --primary-hover: #b0009d;
+    --primary-light: #FFEBF9;
+    --secondary: #8FBC8F;
+    --text-dark: #1F2937;
+    --text-gray: #6B7280;
+    --white: #FFFFFF;
+    --bg-light: #F9FAFB;
+    
+    /* Tipografía */
+    --font-main: 'Montserrat', sans-serif;
+    --font-script: 'Great Vibes', cursive;
+    
+    /* Sombras */
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    padding-top: 80px; /* Espacio para el navbar fijo */
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* Clases Utilitarias */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.text-primary { color: var(--primary); }
+.font-script { font-family: var(--font-script); }
+
+.btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(214, 0, 190, 0.3);
+}
